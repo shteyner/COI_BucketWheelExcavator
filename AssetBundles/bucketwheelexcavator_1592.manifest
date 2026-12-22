@@ -1,0 +1,41 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.0.66f1
+CRC: 2247914862
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 3fb738d8c521640ac04280d3e7691b4e
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 435da4f1700663967580cd667ca40953
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: ce6aea46f55ec3bed85691b5701caa8e
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 65
+  Script: {instanceID: 0}
+- Class: 91
+  Script: {instanceID: 0}
+- Class: 95
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/BucketWheelExcavator/BucketWheelExcavator.prefab
+Dependencies: []

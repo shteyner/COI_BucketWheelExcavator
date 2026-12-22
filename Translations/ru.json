@@ -1,0 +1,162 @@
+[
+	[
+		"BucketWheelExcavator.Excavator__name",
+		"Роторный экскаватор"
+	],
+	[
+		"BucketWheelExcavator.Excavator__desc",
+		"Электрический экскаватор, который работает в пределах длины кабеля от своей станции. Автозавод делает его части, грузовики везут их на станцию со свободной подстанцией, и там его собирают."
+	],
+	[
+		"BucketWheelExcavator.Station__name",
+		"Станция роторных экскаваторов"
+	],
+	[
+		"BucketWheelExcavator.Station__desc",
+		"Обслуживает до четырёх роторных экскаваторов, по одному на каждую подстанцию в её слотах. Закажите экскаватор на автозаводе: грузовики Т2 привезут его части на сборочную площадку. Он копает размеченные карьеры в пределах длины кабеля и грузит грузовики, назначенные станции."
+	],
+	[
+		"BucketWheelExcavator.Substation__name",
+		"Подстанция экскаватора"
+	],
+	[
+		"BucketWheelExcavator.Substation__desc",
+		"Модуль станции роторных экскаваторов. Каждая подстанция питает один экскаватор. Если её снести, её экскаватор вернётся на станцию и будет разобран на части."
+	],
+	[
+		"BucketWheelExcavator.Cables__name",
+		"Прочные кабели"
+	],
+	[
+		"BucketWheelExcavator.Cables__desc",
+		"Более длинные кабели для роторных экскаваторов."
+	],
+	[
+		"BucketWheelExcavator.Cables__bonus",
+		"+{0} м ({1} клеток) к дальности кабеля роторных экскаваторов"
+	],
+	[
+		"BucketWheelExcavator.Parts__name",
+		"Части роторного экскаватора"
+	],
+	[
+		"BucketWheelExcavator.Slots",
+		"Экскаваторы"
+	],
+	[
+		"BucketWheelExcavator.NoSubstation",
+		"Нет подстанции"
+	],
+	[
+		"BucketWheelExcavator.NoExcavator",
+		"Нет экскаватора"
+	],
+	[
+		"BucketWheelExcavator.Unassigned",
+		"Не назначен"
+	],
+	[
+		"BucketWheelExcavator.Leaving",
+		"На утилизацию"
+	],
+	[
+		"BucketWheelExcavator.NoRoom",
+		"Нет места в карьере"
+	],
+	[
+		"BucketWheelExcavator.Slots__tooltip",
+		"Каждая подстанция питает один экскаватор. Закажите его на автозаводе: части привезут грузовики Т2, не назначенные этой станции, и на площадке его соберут. «Нет места в карьере»: остальные машины заняли весь забой. Экскаватор начнёт работу, когда они расширят карьер; помогает широкий въезд или второй въезд."
+	],
+	[
+		"BucketWheelExcavator.Assembly",
+		"Сборка"
+	],
+	[
+		"BucketWheelExcavator.Parts",
+		"Привезено частей: {0}"
+	],
+	[
+		"BucketWheelExcavator.Vacant",
+		"Свободно"
+	],
+	[
+		"BucketWheelExcavator.Dismantling",
+		"На разборку"
+	],
+	[
+		"BucketWheelExcavator.TakeApart",
+		"Разобрать"
+	],
+	[
+		"BucketWheelExcavator.TakeApart__tooltip",
+		"Экскаватор вернётся на станцию, кран разберёт его, и грузовики Т2 увезут части на автозавод. Из них можно снова собрать экскаватор или переработать их там в материалы. Чтобы сразу получить только материалы, нажмите утилизацию на самом экскаваторе."
+	],
+	[
+		"BucketWheelExcavator.Keep",
+		"Оставить"
+	],
+	[
+		"BucketWheelExcavator.Assemble",
+		"Собрать"
+	],
+	[
+		"BucketWheelExcavator.Assemble__tooltip",
+		"Грузовики Т2 привезут части, которые лежат на автозаводах. Если их нет, закажите экскаватор на автозаводе."
+	],
+	[
+		"BucketWheelExcavator.Disassembly",
+		"Разборка"
+	],
+	[
+		"BucketWheelExcavator.PartsLeft",
+		"Осталось увезти частей: {0}"
+	],
+	[
+		"BucketWheelExcavator.NoDepot",
+		"Нет автозавода для частей"
+	],
+	[
+		"BucketWheelExcavator.Depot",
+		"Автозавод для частей"
+	],
+	[
+		"BucketWheelExcavator.Depot__tooltip",
+		"На этот автозавод грузовики Т2 везут части разобранного экскаватора."
+	],
+	[
+		"BucketWheelExcavator.NearestDepot",
+		"Ближайший"
+	],
+	[
+		"BucketWheelExcavator.PartsHere",
+		"Частей на автозаводе: {0}"
+	],
+	[
+		"BucketWheelExcavator.Recycle",
+		"Переработать"
+	],
+	[
+		"BucketWheelExcavator.Recycle__tooltip",
+		"Превращает все части роторных экскаваторов на этом автозаводе в материалы, столько же, сколько даёт утилизация машины."
+	],
+	[
+		"BucketWheelExcavator.RemovalSubstations",
+		"Снос: сначала убираются подстанции"
+	],
+	[
+		"BucketWheelExcavator.RemovalExcavators",
+		"Снос: экскаваторы разбираются и вывозятся"
+	],
+	[
+		"BucketWheelExcavator.CancelRemoval",
+		"Отменить снос"
+	],
+	[
+		"BucketWheelExcavator.Cable",
+		"Кабель: {0} / {1}"
+	],
+	[
+		"BucketWheelExcavator.Cable__tooltip",
+		"Расстояние от станции до экскаватора в клетках. Он копает только там, куда достаёт кабель: это оранжевый круг на карте."
+	]
+]

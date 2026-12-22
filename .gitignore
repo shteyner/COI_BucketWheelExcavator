@@ -1,0 +1,14 @@
+bin/
+obj/
+dist/
+*.zip
+*.save
+.vs/
+*.user
+__pycache__/
+
+# settings of this computer, pictures and exports made by model/make.py
+/model/local.json
+/model/renders/
+/unity/BweExport/
+*.blend1

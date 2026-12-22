@@ -1,0 +1,14 @@
+{
+  "id": "BucketWheelExcavator",
+  "version": "0.2.0",
+  "display_name": "Bucket Wheel Excavator",
+  "authors": [ "shteyner" ],
+  "description_short": "Electric bucket wheel excavator with its own power station and truck queue",
+  "description_long": "",
+  "min_game_version": "0.8.8",
+  "can_add_to_saved_game": true,
+  "can_remove_from_saved_game": false,
+  "primary_dlls": [ "0Harmony.dll", "BucketWheelExcavator.dll" ],
+  "primary_mod_class_name": "BucketWheelExcavator.BweMod",
+  "non_locking_dll_load": true
+}

@@ -1,0 +1,25 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.0.66f1
+CRC: 96635559
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 7bd657395e86558d664b7c3ed1e0e575
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 5527383dc91eba37123fc67ad6efaa19
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 4a211f42bfda4087e1fe305bd44feb59
+HashAppended: 0
+ClassTypes:
+- Class: 28
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/BucketWheelExcavator/Icons/Cables.png
+- Assets/BucketWheelExcavator/Icons/Excavator.png
+- Assets/BucketWheelExcavator/Icons/Substation.png
+- Assets/BucketWheelExcavator/Icons/Station.png
+- Assets/BucketWheelExcavator/Icons/Parts.png
+Dependencies: []
