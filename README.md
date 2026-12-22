@@ -52,3 +52,7 @@ Needs the game and Visual Studio Build Tools. Blender, Unity and Python are need
 [AGENT.md](AGENT.md) (in Russian) explains how the code is organised, what must not be broken and how to check a change.
 
 The repository contains no code and no original assets of the game. The mod uses [Harmony](https://github.com/pardeike/Harmony); its license is in [Libs/0Harmony.LICENSE.txt](Libs/0Harmony.LICENSE.txt).
+
+## License
+
+[MIT](LICENSE). It covers only the original work of the author, not Captain of Industry or other materials of MaFi Games.
