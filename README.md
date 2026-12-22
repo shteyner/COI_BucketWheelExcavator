@@ -42,6 +42,7 @@ The cable reaches 250 tiles from the station. The orange circle shows the limit.
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1            # build into dist/
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Install   # and copy into the game
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/build.ps1 -Pack      # and make the ZIP for a release
 ```
 
 Needs the game and Visual Studio Build Tools. Blender, Unity and Python are needed only to change the models, textures or icons.

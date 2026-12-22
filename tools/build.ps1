@@ -1,6 +1,7 @@
 param(
     [string]$GameRoot = "C:\Program Files (x86)\Steam\steamapps\common\Captain of Industry",
-    [switch]$Install
+    [switch]$Install,
+    [switch]$Pack
 )
 
 $ErrorActionPreference = "Stop"
@@ -25,11 +26,25 @@ $dist = Join-Path $project "dist\$name"
 if (Test-Path $dist) { Remove-Item -Recurse -Force $dist }
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
 Copy-Item (Join-Path $outDir "$name.dll"), (Join-Path $project "Libs\0Harmony.dll"),
-    (Join-Path $project "Libs\0Harmony.LICENSE.txt"), (Join-Path $project "manifest.json") $dist
+    (Join-Path $project "Libs\0Harmony.LICENSE.txt"), (Join-Path $project "manifest.json"), (Join-Path $project "thumbnail.png") $dist
+if (Test-Path (Join-Path $project "LICENSE")) { Copy-Item (Join-Path $project "LICENSE") (Join-Path $dist "LICENSE.txt") }
 $bundles = Join-Path $project "AssetBundles"
 if (-not (Get-ChildItem $bundles -Filter "*.manifest" -ErrorAction SilentlyContinue)) { throw "No asset bundles: run  py -3 model/make.py game" }
-Copy-Item $bundles, (Join-Path $project "Translations") $dist -Recurse
+Copy-Item (Join-Path $project "Translations") $dist -Recurse
+$bundleDist = Join-Path $dist "AssetBundles"
+New-Item -ItemType Directory -Force -Path $bundleDist | Out-Null
+$bundleFiles = Get-ChildItem $bundles -File | Where-Object { $_.Extension -ne ".manifest" } | Sort-Object Name
+$bundleFiles | ForEach-Object { Copy-Item $_.FullName $bundleDist }
+# the game reads the bundles in this order and warns without the file
+Set-Content -Path (Join-Path $bundleDist "mafi_bundles.manifest") -Value ($bundleFiles | ForEach-Object { $_.Name }) -Encoding ascii
 Write-Host "Built: $dist"
+
+if ($Pack) {
+    $version = (Get-Content (Join-Path $project "manifest.json") -Raw | ConvertFrom-Json).version
+    $archive = Join-Path $project "${name}_$version.zip"
+    Compress-Archive -Path $dist -DestinationPath $archive -Force
+    Write-Host "Packed: $archive"
+}
 
 if ($Install) {
     if (Get-Process | Where-Object { $_.ProcessName -like "Captain*" }) { throw "Close the game first" }

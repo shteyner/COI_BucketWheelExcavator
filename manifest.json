@@ -3,7 +3,7 @@
   "version": "0.2.2",
   "display_name": "Bucket Wheel Excavator",
   "authors": [ "shteyner" ],
-  "description_short": "Electric bucket wheel excavator with its own power station and truck queue",
+  "description_short": "Electric bucket wheel excavator that cuts mines in strips, with a station that assembles and powers it",
   "description_long": "",
   "min_game_version": "0.8.8",
   "can_add_to_saved_game": true,
