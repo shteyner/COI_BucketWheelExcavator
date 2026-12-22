@@ -19,14 +19,14 @@ internal static class BweStrings {
     internal static readonly Proto.Str Station = proto("Station", "Bucket wheel excavator station",
         "Home of up to four bucket wheel excavators, one for every substation built in its slots. Order the excavator at a"
         + " vehicle depot: trucks (T2) bring its parts to the assembly pad. It digs mining designations within the reach of its cable"
-        + " and loads the trucks assigned to the station.", "a building where bucket wheel excavators are put together and which powers them");
+        + " and loads the haul trucks (T3) assigned to the station.", "a building where bucket wheel excavators are put together and which powers them");
     internal static readonly Proto.Str Substation = proto("Substation", "Excavator substation",
         "Module of the bucket wheel excavator station. Each one powers one excavator. If it is removed, its excavator comes back to the station and is taken apart.",
         "a module of the bucket wheel excavator station");
     internal static readonly Proto.Str Cables = proto("Cables", "Durable cables", "Longer cables for the bucket wheel excavators.",
         "a research that can be repeated: the cables of the bucket wheel excavators get longer");
-    internal static readonly LocStr2 CablesBonus = Loc.Str2(P + "Cables__bonus", "+{0} m ({1} tiles) to the reach of bucket wheel excavator cables",
-        "effect of the research 'Durable cables', for example +50 m (25 tiles)");
+    internal static readonly LocStr1 CablesBonus = Loc.Str1(P + "Cables__bonus", "+{0} tiles to the reach of bucket wheel excavator cables",
+        "effect of the research 'Durable cables', for example +50 tiles");
     internal static readonly LocStr PartsName = Loc.Str(P + "Parts__name", "Bucket wheel excavator parts", "name of a product: parts of a bucket wheel excavator on the way to its station");
 
     internal static readonly LocStr Vacant = Loc.Str(P + "Vacant", "Empty", "state of a substation whose excavator the player has had taken apart, no new one is wanted; short");

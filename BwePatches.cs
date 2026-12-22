@@ -86,6 +86,7 @@ internal static class BwePatches {
     }
 
     private static void OnlyOwnExcavators(MineTower __instance, DynamicEntityProto vehicleProto, ref bool __result) {
+        if (vehicleProto is TruckProto truck && __instance is BweStation { Prototype: BweStationProto proto } && !proto.Excavator.IsTruckSupported(truck)) __result = false;
         if (vehicleProto is not ExcavatorProto) return;
         if (__instance is BweStation station) __result = vehicleProto.Id == BweIds.Excavator && station.UnassignedExcavator != null;
         else if (vehicleProto.Id == BweIds.Excavator) __result = false;

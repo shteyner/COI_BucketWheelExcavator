@@ -26,8 +26,8 @@ internal sealed class BweData : IModData {
     /// <summary>Against the Mega excavator (T3).</summary>
     internal const double Scale = 1.2;
     private const double Speed = 0.7;
-    /// <summary>Reach of the cable. Every level of the research adds 25 tiles, which are 50 m.</summary>
-    private const int ReachTiles = 250, ReachPerLevel = 25, ReachLevels = 5;
+    /// <summary>Reach of the cable. Every level of the research adds 50 tiles.</summary>
+    private const int ReachTiles = 250, ReachPerLevel = 50, ReachLevels = 5;
     private const int PowerKw = 2000, AssemblyKw = 640;
     private const string Icons = "Assets/BucketWheelExcavator/Icons/";
 
@@ -76,7 +76,7 @@ internal sealed class BweData : IModData {
             t3.PathFindingParams,
             t3.DisruptionByDistance,
             t3.BuildExtraDuration,
-            t3.IsTruckSupported,
+            truck => t3.IsTruckSupported(truck) && truck.VehicleGroup.Id == Ids.VehicleGroups.TrucksT3,
             graphics,
             vehicleQuotaCost: 0));
 
@@ -146,12 +146,12 @@ internal sealed class BweData : IModData {
             ReachLevels,
             ImmutableArray.Create(Make.Kvp(BweIds.CableReach, Percent.FromRatio(ReachPerLevel, ReachTiles))),
             model.ResearchDuration * (science(Ids.Buildings.ResearchLab5) / science(Ids.Buildings.ResearchLab4)).ToIntRounded(),
-            model.SpacePointsRequiredFromLevel,
+            int.MaxValue,                       // no level needs space points
             Vector2i.Zero,
             false,
             new ResearchNodeProto.Gfx(ImmutableArray.Create(Icons + "Cables.png"), ImmutableArray<IProtoWithIcon>.Empty),
             model.CostFn,
-            level => BweStrings.CablesBonus.Format((2 * ReachPerLevel * level).ToString(), (ReachPerLevel * level).ToString())))
+            level => BweStrings.CablesBonus.Format((ReachPerLevel * level).ToString())))
             .GridPosition = research.GridPosition + new Vector2i(4, 0);
     }
 }

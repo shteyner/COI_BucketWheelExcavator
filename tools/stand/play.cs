@@ -246,6 +246,17 @@ public static partial class Sim {
                 Resolver.Resolve<Mafi.Core.Input.IInputScheduler>().ScheduleInputCmd(cmd);
                 for (int k = 0; k < 5 && !cmd.IsProcessed; k++) step();
                 res = "error '" + cmd.ErrorMessage + "'; " + removal();
+            } else if (w[1] == "starve") {      // no trucks until the first excavator waits for one with rock on board
+                foreach (var v in Station.AllVehicles.AsEnumerable().Where(q => q is Mafi.Core.Vehicles.Trucks.Truck).ToList()) Station.UnassignVehicle(v);
+                var x = machines()[0]; int k = 0;
+                for (; k < 6000 && !(x.State == Mafi.Core.Vehicles.Excavators.ExcavatorState.WaitingForTruck && x.IsNotEmpty); k++) step();
+                res = "after " + k + " ticks " + x.State + " cargo " + x.TotalCargoQuantity.Value;
+            } else if (w[1] == "only") {        // what the station accepts, and trucks that were assigned before that rule
+                var ts = db.All<Mafi.Core.Vehicles.Trucks.TruckProto>().ToList();
+                res = "accepts " + string.Join(",", ts.Where(q => Station.CanVehicleBeAssigned(q)).Select(q => q.Id.Value)) + " refuses " + string.Join(",", ts.Where(q => !Station.CanVehicleBeAssigned(q)).Select(q => q.Id.Value));
+                foreach (var v in em.GetAllEntitiesOfType<Mafi.Core.Vehicles.Trucks.Truck>().Where(q => q.AssignedTo.IsNone).Take(n).ToList()) Station.AssignVehicle(v);
+                Func<string> own = () => string.Join(",", Station.AllVehicles.AsEnumerable().GroupBy(q => q.Prototype.Id.Value).Select(q => q.Count() + "x" + q.Key));
+                res += " | before " + own(); for (int k = 0; k < 30; k++) step(); res += " | after " + own();
             } else if (w[1] == "stay") {
                 res = "cancelled " + priv3(Station, "CancelRemoval") + "; " + removal();
             } else if (w[1] == "removal") {

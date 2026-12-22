@@ -12,7 +12,7 @@ This is a prototype: it works, but the balance will still change.
 
 - About 20 % larger than the Mega excavator, digs about twice as fast, drives 30 % slower.
 - Cuts a mine in strips, moving sideways along the rock.
-- Loads trucks over its rear boom while it digs. Trucks wait in a line behind it, and the trucks of a station are shared evenly between its excavators.
+- Loads haul trucks (T3) over its rear boom while it digs. Smaller trucks cannot be assigned to the station. Trucks wait in a line behind it, and the trucks of a station are shared evenly between its excavators.
 - Runs on electricity (2 MW), so it needs no fuel. A cable follows it from the station and limits how far it can go.
 
 ## The station
@@ -23,9 +23,9 @@ One building with a garage, an assembly pad and four slots for substations. Each
 2. Build a substation in one of its slots.
 3. Order the excavator at a vehicle depot III. The depot makes its 16 parts.
 4. T2 trucks bring the parts to the pad, one per trip, and the crane puts the machine together. This takes 640 kW.
-5. Mark the mine and assign trucks to the station, as you would with a mine control tower.
+5. Mark the mine and assign haul trucks (T3) to the station, as you would with a mine control tower.
 
-The cable reaches 250 tiles (500 m) from the station. The orange circle shows the limit. The research "Durable cables" adds 50 m per level and has five levels.
+The cable reaches 250 tiles from the station. The orange circle shows the limit. The research "Durable cables" adds 50 tiles per level and has five levels, so the longest cable reaches 500 tiles.
 
 **To remove one excavator**, press "Take apart" in the station window. It drives back, the crane takes it apart, and trucks carry the parts to a vehicle depot III, where they can be stored or recycled. The scrap button of the machine turns it into materials right away.
 

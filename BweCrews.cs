@@ -42,7 +42,17 @@ internal sealed class BweCrews {
     internal void SimUpdate() {
         if (--m_wait > 0) return;
         m_wait = LookTicks;
+        letGoUnsupported();
         share();
+    }
+
+    /// <summary>Until 0.2.2 smaller trucks could be assigned too. The station has no work for them and its window does not list them.</summary>
+    private void letGoUnsupported() {
+        for (int i = m_station.AllVehicles.Count - 1; i >= 0; i--) {
+            if (m_station.AllVehicles[i] is not Truck truck || m_station.Prototype.Excavator.IsTruckSupported(truck.Prototype)) continue;
+            m_station.UnassignVehicle(truck);
+            Log.Info($"BucketWheelExcavator: truck #{truck.Id.Value} ({truck.Prototype.Id}) leaves station #{m_station.Id.Value}: only haul trucks (T3) are loaded there");
+        }
     }
 
     private void share() {

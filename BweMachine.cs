@@ -146,6 +146,8 @@ internal sealed class BweMachine {
         if (Excavator.IsMoving && Excavator.CabinTarget is Tile2f cut && cut.DistanceSqrTo(Excavator.Position2f) > Fix64.FromInt(20 * 20)) Excavator.ResetCabinTarget();
         // Its trucks were sent away while it had no substation: with rock on board it would wait for one for ever.
         if (Excavator.State == ExcavatorState.WaitingForTruck && !Excavator.TruckQueue.IsEnabled && !IsUnassigned) Excavator.TruckQueue.Enable();
+        // for saves from before 0.2.1, where it waits for a truck on its last way
+        if (Excavator.State == ExcavatorState.WaitingForTruck && IsLeaving && Excavator.IsNotEmpty) Excavator.ClearCargoImmediately();
         layLane();
         if (Excavator.State == ExcavatorState.DoJob) LoadFirstTruck(Excavator);
         m_mix.Handed(Excavator);

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.2
+
+- Bucket wheel excavators load only haul trucks (T3), diesel or hydrogen. Smaller trucks can no longer be assigned to the station; those that already are become free trucks.
+
+## 0.2.1
+
+- "Durable cables" adds 50 tiles per level instead of 25, up to 500 tiles in total.
+- None of its levels needs space points.
+- Fixed: an excavator that waited for a truck with rock on board got stuck in "Clearing excavator" when it was sent back or its station was demolished. One that is stuck in a save goes on by itself.
+
 ## 0.2.0
 
 First version in this repository.

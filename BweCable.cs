@@ -114,7 +114,7 @@ internal sealed class BweCable {
 
     // ---- the way from the station --------------------------------------------------------------------------------------
 
-    private const int Step = 2, MaxNodes = 150000;
+    private const int Step = 2, MaxNodes = 250000;
     private static readonly int[] s_dx = { 1, 0, -1, 0, 1, -1, -1, 1 }, s_dy = { 0, 1, 0, -1, 1, 1, -1, -1 };
 
     /// <summary>The shortest way for a machine, or none: then the cable lies straight. From the machine back to the station.</summary>

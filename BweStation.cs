@@ -410,6 +410,7 @@ public sealed class BweStation : MineTower, IElectricityConsumingEntity, IEntity
 
     /// <summary>First the vanilla job that folds the boom, empties the machine and lets the trucks go.</summary>
     internal void EnqueueScrapJobs(Excavator excavator, bool keepParts) {
+        excavator.ClearCargoImmediately();                  // waiting with rock for a truck it would never start with its jobs
         m_cleaning.EnqueueJob(excavator);
         new BweScrapJob(m_jobIds.GetNextId(), excavator, this, m_ways, keepParts);
     }
